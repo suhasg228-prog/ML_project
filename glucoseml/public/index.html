@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f6" />
+    <meta name="description" content="Explore a transparent educational diabetes machine-learning demo built with the Pima Indians Diabetes dataset. Not medical advice or a diagnosis." />
+    <title>GlucoseML — A transparent diabetes ML study</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="GlucoseML home">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38" />
+        <span>glucose<span class="brand-light">ml</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#explore">Risk explorer</a>
+        <a href="#dataset">The dataset</a>
+        <a href="#method">Model notes</a>
+      </nav>
+      <a class="header-cta" href="#explore">Open the demo <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A SMALL, TRANSPARENT ML STUDY</p>
+          <h1 id="hero-title">From raw records<br />to <em>clearer predictions.</em></h1>
+          <p class="hero-lede">A hands-on look at how a simple model works with the Pima Indians Diabetes dataset. Explore the inputs, follow the preprocessing, and try a browser-only demo.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#explore">Explore the model <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#dataset">See what is in the data <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-assurance"><span class="assurance-icon" aria-hidden="true">i</span><span>Learning project only. <strong>Not medical advice or a diagnosis.</strong></span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Dataset summary illustration">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-node node-a"></div>
+          <div class="visual-node node-b"></div>
+          <div class="visual-node node-c"></div>
+          <div class="visual-card">
+            <div class="visual-card-top"><span class="live-dot"></span><span>MODEL SNAPSHOT</span><span class="snapshot-number">01</span></div>
+            <div class="visual-score-row"><div><p class="visual-label">Records studied</p><p class="visual-number" id="hero-rows">768</p></div><div class="visual-score-ring"><span>8</span><small>inputs</small></div></div>
+            <div class="visual-rule"></div>
+            <div class="visual-card-bottom"><span>Logistic regression</span><span class="status-pill">LOCAL DEMO</span></div>
+            <div class="visual-spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <p class="visual-caption"><span>01 —</span> Small data. Transparent steps.</p>
+        </div>
+      </section>
+
+      <section class="stat-strip section-wrap" aria-label="Project at a glance">
+        <div class="stat-cell"><span class="stat-kicker">01 / SAMPLE</span><strong id="stat-records">768</strong><span>historical records</span></div>
+        <div class="stat-cell"><span class="stat-kicker">02 / INPUTS</span><strong id="stat-features">08</strong><span>measured features</span></div>
+        <div class="stat-cell"><span class="stat-kicker">03 / LABEL</span><strong id="stat-positive">34.9%</strong><span>positive class in this file</span></div>
+        <div class="stat-note"><span class="note-line"></span><p>These figures describe this dataset—not a population estimate.</p></div>
+      </section>
+
+      <section class="safety-band" role="note" aria-label="Important health disclaimer">
+        <div class="safety-inner section-wrap"><span class="safety-icon" aria-hidden="true">!</span><p><strong>For learning, not for care.</strong> The demo is not clinically validated and must not be used to assess, diagnose, or guide treatment for anyone.</p><a href="#limits">Read the limitations <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="section-wrap section-space" id="explore" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">TRY THE MODEL</p><h2 id="explore-title">A score you can inspect.</h2></div>
+          <p>Change the example measurements and see how a trained model responds. Values stay in this browser; nothing is saved or sent.</p>
+        </div>
+
+        <div class="explorer-layout">
+          <form id="risk-form" class="input-panel" novalidate>
+            <div class="panel-heading"><div><span class="panel-index">INPUTS / 08</span><h3>Example profile</h3></div><span class="local-tag"><span class="live-dot"></span> ON THIS DEVICE</span></div>
+            <p class="panel-intro">Use the sample values or enter measurements to explore the model. This is not a personal health assessment.</p>
+            <div class="field-grid">
+              <div class="form-field"><label for="pregnancies">Pregnancies <span>count</span></label><input id="pregnancies" name="pregnancies" type="number" min="0" max="20" step="1" value="2" required inputmode="numeric" /><small>Number recorded in the dataset</small></div>
+              <div class="form-field"><label for="glucose">Glucose <span>mg/dL</span></label><input id="glucose" name="glucose" type="number" min="0" max="300" step="1" value="115" required inputmode="decimal" /><small>0 means unrecorded in source data</small></div>
+              <div class="form-field"><label for="diastolic_bp">Diastolic blood pressure <span>mmHg</span></label><input id="diastolic_bp" name="diastolic_bp" type="number" min="0" max="200" step="1" value="72" required inputmode="decimal" /><small>0 means unrecorded in source data</small></div>
+              <div class="form-field"><label for="skin_thickness">Triceps skin fold <span>mm</span></label><input id="skin_thickness" name="skin_thickness" type="number" min="0" max="120" step="1" value="22" required inputmode="decimal" /><small>0 means unrecorded in source data</small></div>
+              <div class="form-field"><label for="insulin">2-hour serum insulin <span>μU/mL</span></label><input id="insulin" name="insulin" type="number" min="0" max="1000" step="1" value="79" required inputmode="decimal" /><small>0 means unrecorded in source data</small></div>
+              <div class="form-field"><label for="bmi">Body mass index <span>kg/m²</span></label><input id="bmi" name="bmi" type="number" min="0" max="100" step="0.1" value="28" required inputmode="decimal" /><small>0 means unrecorded in source data</small></div>
+              <div class="form-field"><label for="diabetes_pedigree">Diabetes pedigree function <span>score</span></label><input id="diabetes_pedigree" name="diabetes_pedigree" type="number" min="0" max="5" step="0.001" value="0.5" required inputmode="decimal" /><small>A dataset-specific family-history score</small></div>
+              <div class="form-field"><label for="age">Age <span>years</span></label><input id="age" name="age" type="number" min="21" max="120" step="1" value="35" required inputmode="numeric" /><small>Age at the recorded measurement</small></div>
+            </div>
+            <div class="form-footer"><span><span class="lock-icon" aria-hidden="true">▧</span> No account. No upload. No storage.</span><button id="run-prediction" class="button button-primary" type="submit" disabled>Run educational estimate <span aria-hidden="true">→</span></button></div>
+          </form>
+
+          <aside class="result-panel" aria-labelledby="result-title">
+            <div class="result-panel-top"><span class="panel-index">OUTPUT / DEMO</span><span id="model-status" class="model-status">Loading model…</span></div>
+            <div class="result-orbit" aria-hidden="true"></div>
+            <h3 id="result-title">Estimated model score</h3>
+            <p class="result-caption">For the values shown, this model assigns a score of</p>
+            <div id="estimate" class="estimate-number" aria-live="polite">—<span>%</span></div>
+            <div class="score-meter" role="img" aria-label="Model score meter"><div class="meter-track"><div id="probability-bar" class="meter-fill"></div><span class="threshold-marker" aria-hidden="true"></span></div><div class="meter-labels"><span>0%</span><span class="threshold-label">50% demo threshold</span><span>100%</span></div></div>
+            <div id="prediction-label" class="prediction-label">Enter example values to begin</div>
+            <p id="result-explanation" class="result-explanation">This percentage is a model output—not a personal probability of having diabetes.</p>
+            <div class="result-divider"></div>
+            <div class="result-meta"><span>MODEL</span><strong>Logistic regression</strong></div>
+            <div class="result-meta"><span>DATA FLOW</span><strong>Processed in your browser</strong></div>
+            <p class="result-footnote">One small teaching example. Not validated for clinical use.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="dataset-section section-space" id="dataset" aria-labelledby="dataset-title">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div><p class="eyebrow">THE DATA</p><h2 id="dataset-title">A benchmark, with caveats.</h2></div>
+            <p>The Pima Indians Diabetes Database is often used to teach binary classification. Its compact size makes it approachable, but the records have important limitations.</p>
+          </div>
+          <div class="dataset-layout">
+            <article class="class-card">
+              <div class="class-card-heading"><div><span class="panel-index">OUTCOME MIX</span><h3>What the labels look like</h3></div><span class="class-total" id="class-total">768 rows</span></div>
+              <div class="class-bar" role="img" aria-label="Dataset class distribution"><span id="negative-bar" class="class-bar-negative"></span><span id="positive-bar" class="class-bar-positive"></span></div>
+              <div class="class-legend"><div><span class="legend-swatch swatch-negative"></span><div><strong id="negative-count">500</strong><span>label 0 · negative</span></div><b id="negative-percent">65.1%</b></div><div><span class="legend-swatch swatch-positive"></span><div><strong id="positive-count">268</strong><span>label 1 · positive</span></div><b id="positive-percent">34.9%</b></div></div>
+              <p class="class-note">A class label in a historic benchmark is not a clinical diagnosis.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-card-heading"><span class="panel-index">THE EIGHT INPUTS</span><span class="feature-count">8 / 8</span></div>
+              <div class="feature-list">
+                <div><span>01</span><strong>Pregnancies</strong><small>count</small></div>
+                <div><span>02</span><strong>Glucose</strong><small>mg/dL</small></div>
+                <div><span>03</span><strong>Diastolic pressure</strong><small>mmHg</small></div>
+                <div><span>04</span><strong>Triceps skin fold</strong><small>mm</small></div>
+                <div><span>05</span><strong>Serum insulin</strong><small>μU/mL</small></div>
+                <div><span>06</span><strong>Body mass index</strong><small>kg/m²</small></div>
+                <div><span>07</span><strong>Pedigree function</strong><small>score</small></div>
+                <div><span>08</span><strong>Age</strong><small>years</small></div>
+              </div>
+            </article>
+          </div>
+          <p class="data-footnote"><strong>Data note.</strong> In the source file, zero is used for some unrecorded measurements. This project treats zero values in glucose, blood pressure, skin fold, insulin, and BMI as missing and fills them using medians learned from the training split. <a href="https://search.r-project.org/CRAN/refmans/mlbench/help/PimaIndiansDiabetes.html" target="_blank" rel="noreferrer">Read the dataset notes ↗</a></p>
+        </div>
+      </section>
+
+      <section class="section-wrap section-space method-section" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">HOW IT WORKS</p><h2 id="method-title">A short path from data to score.</h2></div>
+          <p>Every step is intentionally simple enough to inspect. The score is computed from the same exported model that was trained on the included dataset.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-step"><span class="step-number">01</span><div class="step-line"></div><h3>Prepare</h3><p>Mark zero-coded measurements as missing. Fill missing values with medians calculated from the training data.</p><span class="step-tag">MEDIAN IMPUTATION</span></article>
+          <article class="method-step"><span class="step-number">02</span><div class="step-line"></div><h3>Scale</h3><p>Standardize the eight numeric inputs so each feature is centered and scaled before fitting.</p><span class="step-tag">STANDARD SCALER</span></article>
+          <article class="method-step"><span class="step-number">03</span><div class="step-line"></div><h3>Estimate</h3><p>Fit logistic regression, a compact baseline that combines weighted inputs into a score between zero and one.</p><span class="step-tag">LOGISTIC REGRESSION</span></article>
+          <article class="method-step"><span class="step-number">04</span><div class="step-line"></div><h3>Inspect</h3><p>Compare the output with a 0.50 demo threshold. This threshold is for showing classification mechanics, not medical guidance.</p><span class="step-tag">0.50 DEMO THRESHOLD</span></article>
+        </div>
+        <div class="evaluation-card">
+          <div class="evaluation-copy"><span class="panel-index">ONE HOLDOUT SPLIT</span><h3>How this baseline scored</h3><p>Stratified 80/20 split, fixed random seed. Small-sample test metrics can vary with the split and do not show clinical usefulness.</p></div>
+          <div class="evaluation-metrics"><div><strong id="metric-accuracy">—</strong><span>accuracy</span></div><div><strong id="metric-recall">—</strong><span>recall</span></div><div><strong id="metric-auc">—</strong><span>ROC–AUC</span></div></div>
+        </div>
+      </section>
+
+      <section class="limits-section" id="limits" aria-labelledby="limits-title">
+        <div class="section-wrap limits-layout">
+          <div><p class="eyebrow">IMPORTANT CONTEXT</p><h2 id="limits-title">A classroom model<br /><em>is not a care tool.</em></h2></div>
+          <div class="limits-copy"><p>This is a learning demonstration built from one small, historical dataset. Its patterns may not represent other people or settings. The model has not been clinically validated and may be wrong.</p><p>Do not use this estimate to make decisions about health, treatment, or whether to seek care. For personal medical questions, speak with a qualified healthcare professional.</p><a class="source-link" href="https://search.r-project.org/CRAN/refmans/mlbench/help/PimaIndiansDiabetes.html" target="_blank" rel="noreferrer">Dataset documentation and source notes <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-wrap">
+      <a class="brand footer-brand" href="#top"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" /><span>glucose<span class="brand-light">ml</span></span></a>
+      <p>Built for learning about machine learning. Not medical advice or a diagnosis.</p>
+      <a href="https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv" target="_blank" rel="noreferrer">Dataset file ↗</a>
+    </footer>
+  </body>
+</html>
